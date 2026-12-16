@@ -1,0 +1,11 @@
+# gitleaks configuration for scripts/secret-scan.sh (STD-IAM-001 §5, ISMS-005 T5): gitleaks's default
+# rules, and the findings that are not secrets, each allowed as narrowly as it can be, with the reason.
+# A real secret is never allowed here: it is revoked, then removed.
+title = "secret-scan"
+
+[extend]
+useDefault = true
+[[allowlists]]
+description = "Tests and the e2e stand-ins use made-up invitation tokens, temporary passwords and idempotency keys as fixtures. Only the generic rule is lifted: a key of a known kind there still fails."
+targetRules = ["generic-api-key"]
+paths = ['''\.test\.tsx?$''', '''^e2e/''']
